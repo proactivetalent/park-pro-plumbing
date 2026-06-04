@@ -11,7 +11,7 @@ export default function Hero() {
           fill
           sizes="100vw"
           priority
-          className="object-cover object-center lg:object-contain"
+          className="object-cover object-center lg:object-cover"
         />
         <div className="pointer-events-none absolute inset-0" aria-hidden />
 
