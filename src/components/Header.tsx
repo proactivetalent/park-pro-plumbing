@@ -1,20 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import { openSansClass } from "@/lib/fonts";
 import Link from "next/link";
-import { Open_Sans } from "next/font/google";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { mainNavLinks } from "@/data/mainNavLinks";
 import NavLinks from "./NavLinks";
 
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
-
-const mobileCtaClass = `${openSans.className} inline-flex w-full max-w-sm items-center justify-center rounded-[8px] bg-[#0B183D] px-6 py-3.5 text-[16px] font-semibold text-white shadow-[0_6px_14px_rgba(13,36,95,0.35)] transition hover:bg-[#0b1f54]`;
+const mobileCtaClass = `${openSansClass} inline-flex w-full max-w-sm items-center justify-center rounded-[8px] bg-[#0B183D] px-6 py-3.5 text-[16px] font-semibold text-white shadow-[0_6px_14px_rgba(13,36,95,0.35)] transition hover:bg-[#0b1f54]`;
 
 export default function Header() {
   const pathname = usePathname();
@@ -165,7 +160,7 @@ export default function Header() {
 
                 {/* Link text */}
                 <span
-                  className={`${openSans.className} relative text-[2.1rem] font-bold leading-none tracking-tight text-white/90 transition-all duration-200 group-hover:text-white`}
+                  className={`${openSansClass} relative text-[2.1rem] font-bold leading-none tracking-tight text-white/90 transition-all duration-200 group-hover:text-white`}
                 >
                   {link.label}
                   {/* Underline accent on hover */}
@@ -214,7 +209,7 @@ export default function Header() {
         <a
           href="/contact"
           onClick={closeMenu}
-          className={`${openSans.className} group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-[10px] px-6 py-4 text-[15px] font-semibold text-white transition-all duration-300`}
+          className={`${openSansClass} group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-[10px] px-6 py-4 text-[15px] font-semibold text-white transition-all duration-300`}
           style={{
             background: "linear-gradient(135deg, #E8821A 0%, #d4700f 100%)",
             boxShadow: "0 8px 24px rgba(232, 130, 26, 0.35)",
@@ -281,7 +276,7 @@ export default function Header() {
 
           <a
             href="/contact"
-            className={`${openSans.className} hidden shrink-0 rounded-[8px] px-6 py-3 text-[16px] font-semibold transition lg:inline-flex ${
+            className={`${openSansClass} hidden shrink-0 rounded-[8px] px-6 py-3 text-[16px] font-semibold transition lg:inline-flex ${
               useSolidLightNav
                 ? "bg-white text-[#1e293b] shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:bg-slate-50"
                 : isSticky || (!navOnPhoto && !isLegalPage)

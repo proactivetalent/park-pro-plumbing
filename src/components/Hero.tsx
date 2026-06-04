@@ -1,14 +1,8 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 export default function Hero() {
   return (
-    <section className={`${openSans.className} relative isolate min-w-0 bg-[#e8edf5]`}>
+    <section className={`${openSansClass} relative isolate min-w-0 bg-[#e8edf5]`}>
       {/* Below lg: frame is 2.25× 16:9 height (32/27 × 1.5); image covers. lg+: 16:9 + contain. */}
       <div className="relative mx-auto w-full min-w-0 max-w-[min(100%,calc(100svh*64/81))] bg-[#dfe7f2] max-lg:aspect-[64/81] lg:max-w-[min(100%,calc(100svh*16/9))] lg:aspect-video">
         <Image

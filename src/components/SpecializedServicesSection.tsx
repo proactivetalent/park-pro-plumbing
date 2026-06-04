@@ -1,11 +1,5 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 type ServiceItem = {
   title: string;
   description: string;
@@ -109,7 +103,7 @@ function ServiceCard({ item }: { item: ServiceItem }) {
 
 export default function SpecializedServicesSection() {
   return (
-    <section className={`${openSans.className} relative isolate bg-[#E5F3FC] pb-16 pt-16 sm:pb-20 sm:pt-20 md:pb-24 md:pt-24 lg:pb-28 lg:pt-28`}>
+    <section className={`${openSansClass} relative isolate bg-[#E5F3FC] pb-16 pt-16 sm:pb-20 sm:pt-20 md:pb-24 md:pt-24 lg:pb-28 lg:pt-28`}>
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[72px] rotate-180 sm:h-[90px] lg:h-[110px]">
         <svg
           className="h-full w-full"

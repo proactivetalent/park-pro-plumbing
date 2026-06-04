@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 const pageContainerClass =
   "mx-auto min-w-0 w-full px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]";
 
@@ -34,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className={`${openSans.className} flex-1 overflow-x-clip bg-white`}>
+    <main className={`${openSansClass} flex-1 overflow-x-clip bg-white`}>
       <div
         className={`${pageContainerClass} pb-10 pt-28 text-center sm:pb-12 sm:pt-32 md:pb-14 md:pt-36 lg:pt-44`}
       >

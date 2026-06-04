@@ -1,16 +1,10 @@
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 const ctaBtnClass =
   "inline-flex w-full items-center justify-center rounded-[8px] bg-[#f4b317] px-5 py-3 text-[14px] font-bold text-white shadow-[0_6px_12px_rgba(244,179,23,0.35)] transition hover:bg-[#e2a100] sm:w-auto sm:px-7 sm:text-[15px]";
 
 export default function ParkProPromiseSection() {
   return (
-    <section className={`${openSans.className} bg-white pb-12 sm:pb-14 md:pb-16 lg:pb-20`}>
+    <section className={`${openSansClass} bg-white pb-12 sm:pb-14 md:pb-16 lg:pb-20`}>
       <div className="mx-auto min-w-0 px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
         <div className="rounded-[16px] bg-[#d6e7f3] px-4 py-7 text-center sm:rounded-[20px] sm:px-6 sm:py-8 md:px-10 md:py-10 lg:rounded-[24px] lg:px-12">
           <h2 className="text-balance text-[1.625rem] font-bold leading-tight text-[#0f1f56] sm:text-3xl sm:leading-[1.15] md:text-4xl lg:text-[2.75rem] xl:text-[50px] xl:leading-tight">

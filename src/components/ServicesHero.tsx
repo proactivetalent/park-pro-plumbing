@@ -1,14 +1,8 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 export default function ServicesHero() {
   return (
-    <section className={`${openSans.className} relative isolate min-w-0 bg-[#0f1a2e]`}>
+    <section className={`${openSansClass} relative isolate min-w-0 bg-[#0f1a2e]`}>
       {/* Below lg: 50% taller frame than 32/27 (aspect 64/81); image covers. lg+: 16:9 + contain. */}
       <div className="relative mx-auto w-full min-w-0 max-w-[min(100%,calc(100svh*64/81))] overflow-hidden bg-[#1a2837] max-lg:aspect-[64/81] lg:max-w-[min(100%,calc(100svh*16/9))] lg:aspect-video">
         <Image

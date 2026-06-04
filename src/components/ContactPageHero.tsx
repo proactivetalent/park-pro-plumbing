@@ -1,18 +1,12 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 /**
  * Hero for `/contact`. Taller mobile/tablet frame than other inner heroes to fit subtitle copy.
  * `lg+`: 16:9 frame with centered content and bottom wave.
  */
 export default function ContactPageHero() {
   return (
-    <section className={`${openSans.className} relative isolate min-w-0 overflow-x-clip bg-[#0f1a2e]`}>
+    <section className={`${openSansClass} relative isolate min-w-0 overflow-x-clip bg-[#0f1a2e]`}>
       <div className="relative mx-auto w-full min-w-0 overflow-hidden bg-[#1a2837] max-lg:aspect-[64/92] max-lg:min-h-[min(520px,88svh)] sm:max-lg:min-h-[min(560px,90svh)] md:max-lg:min-h-[min(600px,92svh)] lg:aspect-video lg:max-w-[min(100%,calc(100svh*16/9))]">
         <Image
           src="/contact/hero.webp"

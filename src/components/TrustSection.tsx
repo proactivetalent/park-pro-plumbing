@@ -1,13 +1,7 @@
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 export default function TrustSection() {
   return (
-    <section className={`${openSans.className} bg-white pb-12 sm:pb-16 lg:pb-20`}>
+    <section className={`${openSansClass} bg-white pb-12 sm:pb-16 lg:pb-20`}>
       <div className="mx-auto min-w-0 px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
         <div className="relative overflow-hidden rounded-[16px] bg-[#E5F3FC] px-5 py-8 text-center sm:rounded-[20px] sm:px-8 sm:py-9 md:px-10 md:py-10 lg:rounded-[24px] lg:px-12 xl:px-14">
           <img

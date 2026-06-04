@@ -1,8 +1,18 @@
 "use client";
 
-import { Open_Sans } from "next/font/google";
 import Link from "next/link";
-import { FormEvent, useRef, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { openSansClass } from "@/lib/fonts";
+import {
+  FormEvent,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { submitContactFormAction } from "@/app/contact/actions";
 import { contactPageInfo } from "@/data/contactPage";
 import {
   DEFAULT_PHONE_COUNTRY_ISO,
@@ -15,11 +25,6 @@ import {
   type ContactFormFieldKey,
 } from "@/lib/contact-form";
 import { formatPhoneWithDialCode } from "@/lib/phone";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 const fieldLabelClass = "mb-1.5 block text-[14px] font-medium text-[#374151]";
 const inputClass =
@@ -83,7 +88,39 @@ function fieldClass(hasError: boolean) {
   return hasError ? `${inputClass} ${inputErrorClass}` : inputClass;
 }
 
-export default function ContactGetInTouchSection() {
+const SERVER_SUCCESS_MSG =
+  "Thank you! Your message has been sent. We will get back to you shortly.";
+
+type ContactFormFeedbackProps = {
+  onSuccess: (message: string) => void;
+  onError: (message: string) => void;
+};
+
+function ContactFormUrlFeedback({ onSuccess, onError }: ContactFormFeedbackProps) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const success = searchParams.get("success");
+    const error = searchParams.get("error");
+
+    if (success === "1") {
+      onSuccess(SERVER_SUCCESS_MSG);
+      window.history.replaceState(null, "", "/contact");
+    } else if (error === "validation") {
+      onError("Please correct the highlighted fields.");
+      window.history.replaceState(null, "", "/contact");
+    } else if (error === "send") {
+      onError(
+        "We could not send your message right now. Please call us or email us directly, and try again later.",
+      );
+      window.history.replaceState(null, "", "/contact");
+    }
+  }, [searchParams, onSuccess, onError]);
+
+  return null;
+}
+
+function ContactGetInTouchForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [formError, setFormError] = useState<string | null>(null);
@@ -92,6 +129,17 @@ export default function ContactGetInTouchSection() {
   const [phoneCountryIso, setPhoneCountryIso] = useState(DEFAULT_PHONE_COUNTRY_ISO);
 
   const selectedPhoneCountry = getPhoneCountry(phoneCountryIso);
+
+  const handleUrlSuccess = useCallback((message: string) => {
+    setStatus("success");
+    setSuccessMessage(message);
+    setFormError(null);
+  }, []);
+
+  const handleUrlError = useCallback((message: string) => {
+    setStatus("error");
+    setFormError(message);
+  }, []);
 
   const clearFieldError = (key: ContactFormFieldKey) => {
     setFieldErrors((prev) => {
@@ -102,8 +150,13 @@ export default function ContactGetInTouchSection() {
     });
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const onFormSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    e.stopPropagation();
+    void submitContactClient(e);
+  };
+
+  const submitContactClient = async (e: FormEvent<HTMLFormElement>) => {
     setFormError(null);
     setSuccessMessage(null);
 
@@ -177,7 +230,10 @@ export default function ContactGetInTouchSection() {
   const isSubmitting = status === "submitting";
 
   return (
-    <section className={`${openSans.className} bg-white py-12 sm:py-16 md:py-20 lg:py-24`}>
+    <section className={`${openSansClass} bg-white py-12 sm:py-16 md:py-20 lg:py-24`}>
+      <Suspense fallback={null}>
+        <ContactFormUrlFeedback onSuccess={handleUrlSuccess} onError={handleUrlError} />
+      </Suspense>
       <div className="mx-auto min-w-0 px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
         <h2 className="text-center text-balance text-[1.75rem] font-bold text-[#0f1f56] sm:text-3xl md:text-[2.25rem] lg:text-[2.5rem]">
           Get in Touch
@@ -205,7 +261,9 @@ export default function ContactGetInTouchSection() {
 
             <form
               ref={formRef}
-              onSubmit={handleSubmit}
+              action={submitContactFormAction}
+              method="post"
+              onSubmit={onFormSubmit}
               className="min-w-0 space-y-5"
               noValidate
               aria-busy={isSubmitting}
@@ -479,5 +537,13 @@ export default function ContactGetInTouchSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+export default function ContactGetInTouchSection() {
+  return (
+    <Suspense fallback={null}>
+      <ContactGetInTouchForm />
+    </Suspense>
   );
 }

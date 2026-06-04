@@ -1,10 +1,5 @@
-import { Open_Sans } from "next/font/google";
 import { aboutThreePrinciples } from "@/data/aboutThreePrinciples";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
+import { openSansClass } from "@/lib/fonts";
 
 /**
  * “Three Core Principles” — text + orange-framed image. Sits after `AboutSpecializedSection`
@@ -12,7 +7,7 @@ const openSans = Open_Sans({
  */
 export default function AboutThreePrinciplesSection() {
   return (
-    <section className={`${openSans.className} bg-white py-12 sm:py-14 md:py-16 lg:py-20`}>
+    <section className={`${openSansClass} bg-white py-12 sm:py-14 md:py-16 lg:py-20`}>
       <div className="mx-auto min-w-0 px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
         <div className="grid min-w-0 grid-cols-1 items-center gap-8 sm:gap-10 md:grid-cols-2 md:items-start md:gap-12 lg:gap-16">
           <div className="min-w-0 text-neutral-900 md:pt-1 lg:pt-0">

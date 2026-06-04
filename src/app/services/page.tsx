@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Open_Sans } from "next/font/google";
+import { openSansClass } from "@/lib/fonts";
 import CorePlumbingServicesSection from "@/components/CorePlumbingServicesSection";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesSpecializedSection from "@/components/ServicesSpecializedSection";
 import ServicesChooseParkProSection from "@/components/ServicesChooseParkPro";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 const ctaBtnClass =
   "inline-flex w-full items-center justify-center rounded-[8px] bg-[#f4b317] px-5 py-3 text-[14px] font-bold text-white shadow-[0_6px_12px_rgba(244,179,23,0.35)] transition hover:bg-[#e2a100] sm:w-auto sm:px-7 sm:text-[15px]";
@@ -30,7 +25,7 @@ export default function ServicesPage() {
 
       <ServicesChooseParkProSection />
 
-      <section className={`${openSans.className} bg-white pb-12 sm:pb-14 md:pb-16 lg:pb-20`}>
+      <section className={`${openSansClass} bg-white pb-12 sm:pb-14 md:pb-16 lg:pb-20`}>
         <div className="mx-auto min-w-0 px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
           <div className="mt-8 rounded-[10px] bg-white px-4 py-5 sm:mt-10 sm:rounded-[12px] sm:px-6 sm:py-6 md:px-10 md:py-6 lg:mt-12">
             <div className="flex min-w-0 flex-col items-stretch justify-between gap-6 md:flex-row md:items-center">

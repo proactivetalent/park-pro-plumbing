@@ -1,18 +1,12 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
+import { openSansClass } from "@/lib/fonts";
 /**
  * Hero for `/about`. Below `lg`: tall frame (aspect 64/81) + `object-cover`; `lg+`: 16:9 +
  * `object-contain`. Bottom wave.
  */
 export default function AboutPageHero() {
   return (
-    <section className={`${openSans.className} relative isolate min-w-0 bg-[#0f1a2e]`}>
+    <section className={`${openSansClass} relative isolate min-w-0 bg-[#0f1a2e]`}>
       <div className="relative mx-auto w-full min-w-0 max-w-[min(100%,calc(100svh*64/81))] overflow-hidden bg-[#1a2837] max-lg:aspect-[64/81] lg:max-w-[min(100%,calc(100svh*16/9))] lg:aspect-video">
         <Image
           src="/about/hero.webp"

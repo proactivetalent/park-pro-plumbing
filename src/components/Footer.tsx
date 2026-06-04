@@ -1,13 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
+import { openSansClass } from "@/lib/fonts";
 import { usePathname } from "next/navigation";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 function InfoCard({
   title,
@@ -47,7 +42,7 @@ export default function Footer() {
   const isContactPage = pathname === "/contact";
 
   return (
-    <footer className={`${openSans.className} mt-auto`}>
+    <footer className={`${openSansClass} mt-auto`}>
       {!isContactPage && (
         <section className="relative bg-white pb-24 pt-3">
           <div className="mx-auto px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">

@@ -1,15 +1,10 @@
-import { Open_Sans } from "next/font/google";
 import { aboutPageApproach } from "@/data/aboutPageApproach";
+import { openSansClass } from "@/lib/fonts";
 import { aboutSpecialtySection } from "@/data/aboutSpecialtySection";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 export default function AboutSpecializedSection() {
   return (
-    <section className={`${openSans.className} bg-[#ffffff] py-12 sm:py-14 md:py-16 lg:py-20`}>
+    <section className={`${openSansClass} bg-[#ffffff] py-12 sm:py-14 md:py-16 lg:py-20`}>
       <div className="mx-auto min-w-0 px-4 sm:px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
         <div className="grid min-w-0 items-center gap-8 sm:gap-10 md:grid-cols-2 md:items-start md:gap-8 lg:grid-cols-[480px_minmax(0,1fr)] lg:items-center lg:gap-14">
           <div className="relative mx-auto w-full max-w-[min(100%,420px)] justify-self-center overflow-visible md:max-w-none md:justify-self-start">

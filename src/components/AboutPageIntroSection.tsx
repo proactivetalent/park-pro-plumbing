@@ -1,10 +1,5 @@
-import { Open_Sans } from "next/font/google";
 import { aboutPageIntroBlocks } from "@/data/aboutPageIntro";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-});
+import { openSansClass } from "@/lib/fonts";
 
 /**
  * Centered story blocks for `/about`, placed directly under `AboutPageHero`.
@@ -12,7 +7,7 @@ const openSans = Open_Sans({
  */
 export default function AboutPageIntroSection() {
   return (
-    <section className={`${openSans.className} bg-white py-16 md:py-24`}>
+    <section className={`${openSansClass} bg-white py-16 md:py-24`}>
       <div className="mx-auto max-w-[1664px] px-6 lg:w-[980px] xl:w-[1140px] 2xl:w-[1330px] 3xl:w-[1664px]">
         {aboutPageIntroBlocks.map((block, blockIndex) => (
           <div key={block.title} className={blockIndex > 0 ? "mt-16 md:mt-24" : ""}>

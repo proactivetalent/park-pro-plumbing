@@ -1,11 +1,6 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
+import { openSansClass } from "@/lib/fonts";
 import { contactServiceAreas } from "@/data/contactServiceAreas";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 const wavePath =
   "M0,90 C180,90 180,20 360,20 C540,20 540,90 720,90 C900,90 900,20 1080,20 C1260,20 1260,90 1440,90 L1440,120 L0,120 Z";
@@ -13,7 +8,7 @@ const wavePath =
 export default function ContactServiceAreasSection() {
   return (
     <section
-      className={`${openSans.className} relative isolate bg-[#E5F3FC] pt-16 pb-14 sm:pt-20 sm:pb-16 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24`}
+      className={`${openSansClass} relative isolate bg-[#E5F3FC] pt-16 pb-14 sm:pt-20 sm:pb-16 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24`}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[56px] rotate-180 sm:h-[72px] md:h-[90px] lg:h-[110px]">
         <svg

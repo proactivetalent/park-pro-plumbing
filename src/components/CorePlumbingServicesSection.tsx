@@ -1,15 +1,10 @@
 import Image from "next/image";
-import { Open_Sans } from "next/font/google";
+import { openSansClass } from "@/lib/fonts";
 import type { CorePlumbingServiceRow } from "@/data/corePlumbingServices";
 import { corePlumbingServices } from "@/data/corePlumbingServices";
 import { HeatingServiceRow, heatingServices } from "@/data/heatingServices";
 import { ConstructionServiceRow, constructionServices } from "@/data/constructionServices";
 import { repairServices, type RepairServiceRow } from "@/data/repairServices";
-
-const openSans = Open_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-});
 
 function ServiceRow({
   row,
@@ -86,7 +81,7 @@ function ServiceBlock({
 export default function CorePlumbingServicesSection() {
   return (
     <section
-      className={`${openSans.className} relative isolate bg-[#E5F3FC] pb-16 pt-24 sm:pb-20 sm:pt-28 md:pb-24 md:pt-32 lg:pb-[8.5rem] lg:pt-[8.5rem]`}
+      className={`${openSansClass} relative isolate bg-[#E5F3FC] pb-16 pt-24 sm:pb-20 sm:pt-28 md:pb-24 md:pt-32 lg:pb-[8.5rem] lg:pt-[8.5rem]`}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[72px] rotate-180 sm:h-[90px] lg:h-[110px]">
         <svg
