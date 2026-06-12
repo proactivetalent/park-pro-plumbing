@@ -8,6 +8,10 @@ import { openSansClass } from "@/lib/fonts";
 export const metadata: Metadata = {
   title: "Park Pro Plumbing",
   description: "Park Pro Plumbing website",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
